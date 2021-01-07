@@ -1,7 +1,5 @@
 Welcome to the ftc-auto-simulator-documentation wiki!
 
-## * **Under construction** *
-
 # Documentation for the FTCAutoSimulator
 
 This is the documentation repository for an IntelliJ/JavaFX simulation of the Autonomous period of the FTC 2020-2021 game Ultimate Goal. This Github wiki  contains a description of the features and usage of the Simulator.
@@ -40,13 +38,13 @@ If the 30-second game timer has expired, both robots are stopped immediately and
 
 ### 2.	Game play
 
-A combination of command line switches and the file RobotAction.xml determine the course of the simulation. The command line identifies the game, one or two OpModes, and the alliance. In the IntelliJ IDE, command line arguments for an application  are set via the menus Run … Edit Configurations … Program arguments.
+A combination of command line switches and the files RobotAction.xml and TargetZones.xml determine the course of the simulation. The command line identifies the game, one or two OpModes, and the alliance. In the IntelliJ IDE, command line arguments for an application  are set via the menus Run … Edit Configurations … Program arguments.
 
 When there are two OpModes on the command line, and therefore two robots on the field, their simulations run simultaneously. It can be helpful to use this feature to test for interference from an alliance partner. The command line for the first screenshot in this document is:
 
 --game=ULTIMATE_GOAL –opmode_1=RED_INSIDE –opmode_2=RED_OUTSIDE --alliance=RED
 
-The Simulator matches each OpMode in the command line with an `<OpMode>` element in the files StartingPositions.xml, RobotAction.xml, and TargetZones.xml. The interrelationship between the three files is described below. Here, the XML elements in RobotAction.xml under `<OpMode>` contain “commands”, which are themselves XML child elements, that direct a robot to take action. The following command line and child elements of `<OpMode id="TEST">` cause the robot to advance from its starting position to a point on the field from which it can take a shot at the (in this case wrong) medium goal. The screenshot below shows the position of the robot before the shot.
+The Simulator matches each OpMode in the command line with an <span style="color:blue">\<OpMode\></span> element in the files StartingPositions.xml, RobotAction.xml, and TargetZones.xml. The interrelationship between the three files is described below. Here, the XML elements in RobotAction.xml under <span style="color:blue">\<OpMode\></span> contain “commands”, which are themselves XML child elements, that direct a robot to take action. The following command line and child elements of <span style="color:blue">\<OpMode id=TEST\></span> cause the robot to advance from its starting position to a point on the field from which it can take a shot at the (in this case wrong) medium goal. The screenshot below shows the position of the robot before the shot.
 
 --game=ULTIMATE_GOAL –opmode=TEST --alliance=RED
 
@@ -94,7 +92,7 @@ The shooting commands are:
 <LAUNCH_RING_AT_POWER_SHOT_GOAL/>
 ```
 
-The Simulator reads the commands and converts them into JavaFX animation. Our Team 5921, La Canada Engineering Club, uses the exactly the same XML commands for our real robot. The difference, of course, is that the motion of the real robot is carried out by calls to the FTC SDK that drive the robot’s motors and servos.
+The Simulator reads the command elements and converts them into JavaFX animation. Our Team 5921, La Canada Engineering Club, uses the exactly the same XML commands for our real robot. The difference, of course, is that the motion of the real robot is carried out by calls to the FTC SDK that drive the robot’s motors and servos.
 
 The use of the same XML commands for the Simulator and the real robot is possible because we use JAXP (Java API for XML Processing), which has been part of every Java release since 1.4, to parse, transform, validate, and query XML documents on both platforms, IntelliJ IDEA for the Simulator and Android Studio for the real robot.
 
@@ -112,7 +110,7 @@ b.	A shot out-of-range or at an impossible angle. In the screenshot below the ro
 
 ### 4.	Collisions
 
-Any collisions in the Autonomous period, whether with another robot, one of the walls, or an object on the field, will throw the robot off-line and render the remainder of the Autonomous run useless. In all these cases the Simulator indicates a collision with an explosion at the point of impact. In the screenshot below the robot has collided with a Wobble Goal.
+Any collisions in the Autonomous period, whether with another robot, one of the walls, or an object on the field,  throw the robot off-line and render the remainder of the Autonomous run useless. In all these cases the Simulator indicates a collision with an explosion at the point of impact. In the screenshot below the robot has collided with a Wobble Goal.
 
 ![collision-ring](./Files/screenshots/Robot_collides_with_ring.png)
 
@@ -122,14 +120,14 @@ In this screenshot the robot has collided with the side wall:
 
 ### 5.	Past and Future Games
 
-Currently the only game for which a JavaFX Simulator has been developed is Ultimate Goal. But the architecture of the Simulator supports the implementation of past or future games. The Simulator launches a JavaFX Application based on the command line switch --game, and the outlines of the field and the common areas of the scoreboard, such as the timer and the rows for the alliances are defined in FXML. Game-specific overlays to the field can be added via JavaFX.
+Currently the only game for which a JavaFX Simulator has been developed is Ultimate Goal. But the architecture of the Simulator supports the implementation of past or future games. The Simulator launches a JavaFX Application based on the command line switch --game, and the outlines of the field and the common areas of the scoreboard, such as the timer and the rows for the alliances, are defined in FXML. Game-specific overlays to the field can be added via JavaFX.
 
 ### 6.	XML files
 
-The file StartingPositions.xml contains configurable information about the state of the game at the beginning of a simulation. The XML element `<RandomizedVisionTarget>` can be used to test a robot’s path to each of the three target zones: TARGET_ZONE_A corresponds to a ring stack height of 0, TARGET_ZONE_B corresponds to a ring stack height of 1, and TARGET_ZONE_C corresponds to a ring stack height of 4. Note that the ring stack height is displayed on the field next to the “starter stack area” in front of each alliance.
+The file StartingPositions.xml contains configurable information about the state of the game at the beginning of a simulation. The XML element <span style="color:blue">\<RandomizedVisionTarget\></span> can be used to test a robot’s path to each of the three target zones: TARGET_ZONE_A, which corresponds to a ring stack height of 0, TARGET_ZONE_B, which corresponds to a ring stack height of 1, and TARGET_ZONE_C, which corresponds to a ring stack height of 4. Note that the ring stack height is displayed on the field next to the “starter stack area” in front of each alliance.
 
 Each of the game’s OpModes must be represented by an <OpMode> element in StartingPositions.xml. The TEST OpMode is shown as an example.
-The Simulator reads the command line and processes the switch –opmode=TEST by looking for the OpMode with an id of TEST here in StartingPositions.xml to find out where to place the robot on the field, what its starting angle should be, and what the color of its body should be. The names of the colors come from the JavaFX 8 Color class (https://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html).
+The Simulator reads the command line and processes the switch –opmode=TEST by looking for an OpMode with an id of TEST here in StartingPositions.xml to find out where to place the robot on the field, what its starting angle should be, and what the color of its body should be. The names of the colors come from the JavaFX 8 Color class (https://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html).
 The contents of all the XML elements may be changed. See the procedure below for entering a new OpMode.
 
 ```xml
@@ -149,7 +147,7 @@ The contents of all the XML elements may be changed. See the procedure below for
      <!-- more -->
   </OpMode>
 ```
-StartingPositions.xml references an XML Schema, StartingPositions.xsd. The schema contains the validation rules for the XML file. For example, the schema constrains the `<angle>` element to floating point values between 0 and +180 (counter-clockwise) and 0 and +180 (clockwise, not inclusive), following the FTC convention. The advantage of using schema validation is that you can check the validity of your XML in the IDE before you run the Simulator. Just open StartingPositions.xml and validation errors will be highlighted. The screenshot shows the highlighting of an invalid x position of -76.0, i.e. off the field.
+StartingPositions.xml references an XML Schema, StartingPositions.xsd. The schema contains the validation rules for the XML file. For example, the schema constrains the <span style="color:blue">\<angle\></span> element to floating point values between 0 and -180 (counter-clockwise, inclusive) and 0 and +180 (clockwise, not inclusive), following the FTC convention. The advantage of using schema validation is that you can check the validity of your XML in the IDE before you run the Simulator. Just open StartingPositions.xml and validation errors will be highlighted. The screenshot shows the highlighting of an invalid x position of -76.0, i.e. off the field.
 
 ![invalid-x](./Files/screenshots/Invalid_x_position_cropped.png)
 
@@ -179,7 +177,7 @@ Then you would add an <OpMode id="RED_OUTSIDE_POWER"> element and all the necess
 
 Now you are ready to write the XML that will determine the motions of the robot and the goal scoring for the new OpMode.
 
-There are two XML files that control the actions of the robot: RobotAction.xml and a game-specific file, which for Ultimate Goal is TargetZones.xml. The purpose of these XML files is to supply a collection of XML elements for the Simulator to interpret and execute. The reason there are two files is to keep the game-specific elements that are contingent upon randomized objects, such as the ring stack height in the Ultimate Goal game or the location of the Skystone with the black image in the 2019 – 2020 game, separate from the elements in RobotAction.xml. This structure enables the Simulator to select only the XML elements in the game-specific file that correspond to the randomized object. For example, if the randomized ring stack has 1 ring, the Simulator knows to select the XML elements in TargetZones.xml that match the current OpMode and Target Zone B. It’s helpful to think of the game-specific XML file as a conditional “include” file. In the following example, the contents of <TARGET_ZONE_A> and <TARGET_ZONE_C> have been omitted for simplicity. But the <TARGET_ZONE_B> element contains the actual XML elements that determined the actions of the rightmost robot (RED_OUTSIDE) in the screenshot at the top of this document.
+There are two XML files that control the actions of the robot: RobotAction.xml and a game-specific file, which for Ultimate Goal is TargetZones.xml. The purpose of these XML files is to supply a collection of XML elements for the Simulator to interpret and execute. The reason there are two files is to keep the game-specific elements that are contingent upon randomized objects, such as the ring stack height in the Ultimate Goal game or the location of the Skystone with the black image in the 2019 – 2020 game, separate from the elements in RobotAction.xml. This structure enables the Simulator to select only the XML elements in the game-specific file that correspond to the randomized object. For example, if the randomized ring stack has 1 ring, the Simulator knows to select the XML elements in TargetZones.xml that match the current OpMode and Target Zone B. It’s helpful to think of the game-specific XML file as a conditional “include” file. In the following example, the contents of <span style="color:blue">\<TARGET_ZONE_A\></span> and <span style="color:blue">\<TARGET_ZONE_C\></span> have been omitted for simplicity. But the <span style="color:blue">\<TARGET_ZONE_B\></span> element contains the actual XML elements that determined the actions of the rightmost robot (RED_OUTSIDE) in the screenshot at the top of this document.
 
 ```xml
     <OpMode id="RED_OUTSIDE">
@@ -257,7 +255,7 @@ Both RobotAction.xml and TargetZones.xml are associated with XML Schemas for val
 
 ### 7.	Logs
 
-The Simulator uses the native Java logging facility to create diagnostic log entries at various levels. For example, if the robot makes a disallowed shot and the thumbs-down symbol shows on the field, the highlighted log entry shows the reason.
+The Simulator uses the native Java logging facility to create diagnostic log entries at various levels. For example, if the robot makes a disallowed shot and the thumbs-down symbol shows on the field, log entries shows the reason.
 
 ```text
 [2021-01-03 13:11:18.997] [INFO   ] TEST.RobotUltimateGoal Alliance RED 
