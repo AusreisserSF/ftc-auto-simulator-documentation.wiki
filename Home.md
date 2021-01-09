@@ -50,15 +50,16 @@ The Simulator matches each OpMode in the command line with an <span style="color
 
 ```xml
 <OpMode id="TEST">
-      <STRAIGHT>
+      <STRAIGHT_LINE>
         <distance>36.0</distance>
         <power>1.0</power>
-      </STRAIGHT>
-      <STRAFE>
+        <angle>0.0</angle>
+      </STRAIGHT_LINE>
+      <STRAIGHT_LINE>
         <distance>24.0</distance>
         <power>1.0</power>
-        <direction>right</direction>
-      </STRAFE>
+        <angle>-90.0</angle>
+      </STRAIGHT_LINE>
       <!-- more commands -->
 </OpMode>
 ```
@@ -75,12 +76,25 @@ causes the robot to take a shot, the result of which is in the next screenshot.
 
 ![after-shot](./Files/screenshots/After_shot.png)
 
-For the Ultimate Goal game, the collection of commands for robot motion, each with its own set of parameters (XML child elements, not shown), are:
+For all games, the collection of commands for robot motion, each with its own set of parameters, is:
 ```xml
-<STRAIGHT>
-<STRAFE>
+<!-- For forward (angle 0.0), reverse (angle -180.0), strafe right (angle -90.0), strafe left (angle 90.0), and strafe by angle (any other angle) -->
+<STRAIGHT_LINE>
+    <distance>30.0</distance>
+    <power>0.5</power>
+    <angle>0.0</angle>
+</STRAIGHT_LINE>
+
+<!-- For turning with FTC normalized angles: 0 to 180 (not inclusive) counter-clockwise; 0 to -180 clockwise -->
 <TURN>
-<SLEEP">
+    <power>0.5</power>
+    <angle>-45</angle>
+</TURN>
+
+<!-- To pause the robot -->
+<SLEEP>
+    <ms>500</ms>
+</SLEEP>
 ```
 
 The shooting commands are:
@@ -185,14 +199,15 @@ There are two XML files that control the actions of the robot: RobotAction.xml a
             <TARGET_ZONE_A>
             </TARGET_ZONE_A>
             <TARGET_ZONE_B>
-                <TURN>
+               <TURN>
                     <angle>-30</angle>
                     <power>0.5</power>
                 </TURN>
-                <STRAIGHT>
+                <STRAIGHT_LINE>
                     <distance>84.0</distance>
                     <power>1.0</power>
-                </STRAIGHT>
+                    <angle>0.0</angle>
+                </STRAIGHT_LINE>
                 <TURN>
                     <angle>45</angle>
                     <power>0.5</power>
@@ -205,43 +220,45 @@ There are two XML files that control the actions of the robot: RobotAction.xml a
                     <angle>-45</angle>
                     <power>0.5</power>
                 </TURN>
-                <STRAIGHT>
+                <STRAIGHT_LINE>
                     <distance>30.0</distance>
                     <power>0.5</power>
-                </STRAIGHT>
-                <STRAFE>
+                    <angle>0.0</angle>
+                </STRAIGHT_LINE>
+                <STRAIGHT_LINE>
                     <distance>28.0</distance>
                     <power>0.5</power>
-                    <direction>left</direction>
-                </STRAFE>
+                    <angle>90.0</angle>
+                </STRAIGHT_LINE>
                 <PLACE_RING_IN_LOW_GOAL/>
                 <SLEEP>
                     <ms>500</ms>
                 </SLEEP>
-                <STRAFE>
+                <STRAIGHT_LINE>
                     <distance>5.0</distance>
                     <power>0.5</power>
-                    <direction>right</direction>
-                </STRAFE>
+                    <angle>-90.0</angle>
+                </STRAIGHT_LINE>
                 <PLACE_RING_IN_LOW_GOAL/>
                 <SLEEP>
                     <ms>500</ms>
                 </SLEEP>
-                <STRAFE>
+                <STRAIGHT_LINE>
                     <distance>5.0</distance>
                     <power>0.5</power>
-                    <direction>right</direction>
-                </STRAFE>
+                    <angle>-90.0</angle>
+                </STRAIGHT_LINE>
                 <PLACE_RING_IN_LOW_GOAL/>
-                <STRAFE>
+                <STRAIGHT_LINE>
                     <distance>18.0</distance>
                     <power>0.5</power>
-                    <direction>right</direction>
-                </STRAFE>
-                <STRAIGHT>
-                    <distance>-50.0</distance>
+                    <angle>-90.0</angle>
+                </STRAIGHT_LINE>
+                <STRAIGHT_LINE>
+                    <distance>50.0</distance>
                     <power>1.0</power>
-                </STRAIGHT>
+                    <angle>-180.0</angle>
+                </STRAIGHT_LINE>
             </TARGET_ZONE_B>
             <TARGET_ZONE_C>
             </TARGET_ZONE_C>
